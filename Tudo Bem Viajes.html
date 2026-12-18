@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Tudo Bem Viajes</title>
+<meta name="claude:search" content="Sitio de demostración de una agencia de viajes, Tudo Bem Viajes. Tiene una portada de atardecer, un globo terráqueo interactivo para explorar destinos con ficha y consulta por WhatsApp, viajes destacados, experiencias, sección de Instagram y formulario de contacto. Estilo editorial, tropical y marino.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+:root{--night:#00301a;--deep:#005629;--lagoa:#4fd18b;--mamao:#ff9a3c;--hibisco:#f2477a;--foam:#eef7f1;
+--bg:var(--foam);--fg:#00301a;--mut:#46695a;--line:#00301a26;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#02170d;--fg:#e9f5ee;--mut:#8fb8a0;--line:#e9f5ee26}}
+:root[data-theme="dark"]{--bg:#02170d;--fg:#e9f5ee;--mut:#8fb8a0;--line:#e9f5ee26}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--fg);font:400 1rem/1.6 "Bricolage Grotesque",system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1;letter-spacing:-.01em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--mamao);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(1.1rem,4vw,2.5rem)}
+.btn{display:inline-block;padding:.9rem 1.5rem;border-radius:99px;background:var(--mamao);color:#2a1300;font-weight:700;text-decoration:none;border:0;cursor:pointer;font:inherit;font-weight:700;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px);background:#ffb066}
+.btn.wa{background:#25d366;color:#04230f}.btn.wa:hover{background:#4be28a}
+.btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
+.demo{font-size:.75rem;color:var(--mut)}
+/* nav */
+header{position:fixed;inset:0 0 auto;z-index:20;padding:calc(.9rem + env(safe-area-inset-top,0px)) 0 .9rem;transition:background .3s,backdrop-filter .3s;color:#fff}
+header.s{background:#00301add;backdrop-filter:blur(10px)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.logo{font:800 1.35rem/1 "Bricolage Grotesque",sans-serif;text-decoration:none;display:flex;align-items:center;gap:.5rem;letter-spacing:-.03em}
+.logo i{width:1.1rem;height:1.1rem;border-radius:50%;background:var(--mamao);box-shadow:0 .5rem 0 -.1rem var(--hibisco)}
+nav{display:flex;gap:1.6rem;align-items:center}nav a{text-decoration:none;font-size:.95rem}
+nav a:not(.btn):hover{text-decoration:underline;text-underline-offset:5px}
+nav .btn{padding:.55rem 1.1rem}
+@media(max-width:760px){nav a:not(.btn){display:none}}
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;align-items:center;color:#fff;overflow:hidden;background:linear-gradient(180deg,#2e9fd6 0%,#8fd8ee 45%,#d9f4f1 58%)}
+.hero .wrap{position:relative;z-index:2;padding:7rem clamp(1.1rem,4vw,2.5rem) 6rem;width:100%}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero:after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#00301a99,#0000 28%),linear-gradient(90deg,#00301acc,#00301a55 48%,#0000 78%)}
+@keyframes wv{to{transform:translateX(-400px)}}.w1{animation:wv 9s linear infinite}.w2{animation:wv 14s linear infinite reverse}
+@keyframes dr{to{transform:translateX(140px)}}.cl{animation:dr 70s linear infinite alternate}
+.hero h1{font-size:clamp(3rem,10.5vw,9rem);max-width:11ch;text-shadow:0 2px 40px #00301a55}
+.hero h1 em{font-style:italic;color:#ffe3b0}
+.hero p{max-width:34ch;margin:1.4rem 0 2rem;font-size:1.1rem}
+.cue{z-index:2;position:absolute;left:50%;bottom:1.2rem;width:1.5px;height:3.2rem;background:#fff6;overflow:hidden}
+.cue:after{content:"";position:absolute;inset:0;background:#fff;animation:cue 2s infinite}
+@keyframes cue{from{transform:translateY(-100%)}to{transform:translateY(100%)}}
+.in{opacity:0;transform:translateY(26px);animation:up .9s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes up{to{opacity:1;transform:none}}
+/* mundo */
+#mundo{background:radial-gradient(120% 90% at 50% 0,#005629,#02170d);color:#e9f5ee;padding:clamp(4rem,9vw,7rem) 0}
+.mgrid>*{min-width:0}.mgrid{display:grid;grid-template-columns:1.25fr 1fr;gap:2rem;align-items:center;margin-top:2.2rem}
+@media(max-width:900px){.mgrid{grid-template-columns:1fr}}
+#mundo h2,.exp h2,#viajes h2,#ig h2,#contacto h2{font-size:clamp(2.4rem,6vw,4.8rem)}
+#mundo .lead{color:#a9cdb8;max-width:46ch;margin-top:.8rem}
+#globe{width:100%;height:clamp(340px,56vw,600px);display:block;cursor:grab;touch-action:pan-y}
+#globe:active{cursor:grabbing}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}
+.chip{background:#ffffff14;color:inherit;border:1px solid #ffffff2e;border-radius:99px;padding:.4rem .9rem;font:inherit;font-size:.88rem;cursor:pointer;transition:background .2s}
+.chip:hover,.chip[aria-pressed=true]{background:var(--mamao);color:#2a1300;border-color:var(--mamao)}
+#panel{background:#ffffff0d;border:1px solid #ffffff22;border-radius:22px;overflow:hidden;min-height:300px}
+#panel .empty{padding:2rem;color:#a9cdb8}
+#panel .art{height:190px;position:relative;display:flex;align-items:end;padding:1.1rem}
+#panel .art b{font:400 2.6rem/1 "Instrument Serif",serif;color:#fff;text-shadow:0 2px 20px #0008}
+#panel .art small{position:absolute;top:.8rem;right:.9rem;background:#0007;padding:.15rem .6rem;border-radius:99px;font-size:.7rem}
+#panel .body{padding:1.2rem 1.3rem 1.4rem;animation:up .5s both}
+#panel ul{list-style:none;padding:0;margin:.9rem 0 1.1rem}
+#panel li{display:flex;justify-content:space-between;gap:1rem;padding:.6rem 0;border-top:1px solid #ffffff1f;font-size:.93rem}
+#panel li span:last-child{text-align:right;white-space:nowrap}
+.info{color:#a9cdb8;font-size:.92rem;margin-top:.5rem}
+/* viajes */
+section.pad{padding:clamp(4rem,9vw,7rem) 0}
+.vgrid{display:grid;grid-template-columns:repeat(12,1fr);gap:1.1rem;margin-top:2.5rem}
+.trip{position:relative;border-radius:26px 26px 26px 90px;overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:end;padding:1.4rem;min-height:300px;isolation:isolate}
+.trip .bg{position:absolute;inset:-10%;z-index:-1;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.trip:hover .bg{transform:scale(1.08) rotate(1.5deg)}
+.trip:nth-child(1){grid-column:span 7;min-height:460px}
+.trip:nth-child(2){grid-column:span 5;border-radius:90px 26px 26px 26px}
+.trip:nth-child(3){grid-column:span 4}
+.trip:nth-child(4){grid-column:span 4;margin-top:2.5rem}
+.trip:nth-child(5){grid-column:span 4}
+@media(max-width:800px){.trip:nth-child(n){grid-column:1/-1;margin-top:0;min-height:320px}}
+.trip h3{font-size:2.3rem}
+.trip .meta{font-size:.85rem;opacity:.9;margin:.3rem 0 .6rem}
+.trip p{font-size:.93rem;max-width:36ch}
+.trip .row{display:flex;justify-content:space-between;align-items:center;margin-top:.9rem;gap:.8rem}
+.trip .row b{font-size:1.25rem}
+.trip .btn{padding:.55rem 1.1rem;font-size:.9rem}
+.trip:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0000 30%,#00301acc)}
+/* experiencias */
+.exp{background:var(--night);color:#e9f5ee;padding:clamp(4rem,9vw,7rem) 0;overflow:hidden}
+.exp h2{max-width:16ch}
+.erow{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1rem,4vw,3rem);align-items:center;margin-top:clamp(2.5rem,6vw,5rem)}
+.erow:nth-of-type(even) .ph{order:2}
+.ph{height:clamp(240px,34vw,420px);border-radius:200px 200px 24px 24px;overflow:hidden;position:relative}
+.ph div{position:absolute;inset:-14% 0;will-change:transform}
+.erow h3{font-size:clamp(2rem,4vw,3.2rem);margin-bottom:.6rem}
+.erow p{color:#a9cdb8;max-width:38ch}
+@media(max-width:800px){.erow{grid-template-columns:1fr}.erow:nth-of-type(even) .ph{order:0}}
+/* instagram */
+.ig{display:grid;grid-template-columns:repeat(6,1fr);gap:.7rem;margin-top:2rem}
+.ig a{aspect-ratio:1;border-radius:14px;position:relative;overflow:hidden;display:block;transition:transform .3s}
+.ig a:nth-child(2n){transform:translateY(1.2rem)}
+.ig a:hover{transform:translateY(-4px) rotate(-2deg)}
+.ig span{position:absolute;left:.5rem;bottom:.4rem;font-size:.68rem;color:#fff;background:#0006;padding:.05rem .45rem;border-radius:99px}
+@media(max-width:700px){.ig{grid-template-columns:repeat(3,1fr)}}
+/* contacto */
+#contacto{background:var(--deep);color:#e9f5ee}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4rem)}
+@media(max-width:820px){.cgrid{grid-template-columns:1fr}}
+form{display:grid;gap:.9rem}
+label{display:grid;gap:.3rem;font-size:.88rem;color:#a9cdb8}
+input,select,textarea{font:inherit;color:#e9f5ee;background:#ffffff12;border:1px solid #ffffff30;border-radius:12px;padding:.75rem .9rem}
+select option{color:#00301a}
+#ctx{color:var(--mamao);font-weight:700}
+.dato{border-top:1px solid #ffffff22;padding:.8rem 0;color:#a9cdb8}
+footer{padding:1.6rem 0;background:#021208;color:#8fb8a0;font-size:.85rem}
+.fwa{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:30;box-shadow:0 8px 30px #0006}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}.rv.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.in,.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header id="top"><div class="wrap">
+<a class="logo" href="#" aria-label="Tudo Bem Viajes"><img alt="Tudo Bem" width="46" height="46" style="border-radius:12px" src="data:image/jpeg;base64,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"></a>
+<nav><a href="#mundo">Mundo</a><a href="#viajes">Viajes</a><a href="#experiencias">Experiencias</a><a href="#contacto">Contacto</a><a class="btn wa" data-wa href="#">WhatsApp</a></nav>
+</div></header>
+
+<section class="hero" aria-label="Portada">
+<svg viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs>
+<radialGradient id="sg"><stop offset="0" stop-color="#fffbe0"/><stop offset=".35" stop-color="#fff3b0" stop-opacity=".9"/><stop offset="1" stop-color="#fff3b0" stop-opacity="0"/></radialGradient>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a6f93"/><stop offset=".6" stop-color="#1fb5c4"/><stop offset="1" stop-color="#6fe0cf"/></linearGradient>
+<linearGradient id="snd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbeac0"/><stop offset="1" stop-color="#e8c486"/></linearGradient>
+<path id="fr" d="M0 0C50-55 120-50 175 20C120-15 50-15 0 6Z"/></defs>
+<g data-p="-.15"><circle cx="1250" cy="230" r="230" fill="url(#sg)"/><g class="cl" fill="#fff" opacity=".85"><ellipse cx="900" cy="150" rx="110" ry="22"/><ellipse cx="960" cy="132" rx="70" ry="22"/><ellipse cx="500" cy="260" rx="130" ry="20"/><ellipse cx="1500" cy="110" rx="100" ry="18"/></g></g>
+<rect y="500" width="1600" height="420" fill="url(#sea)"/>
+<path d="M1010 498V452l30 42zM1000 500h60l-10 10h-40z" fill="#fff"/><path d="M1180 505h140M1195 530h110M1210 560h80" stroke="#fff6c8" stroke-opacity=".5" stroke-width="6" stroke-linecap="round"/>
+<g transform="translate(0 590)"><g class="w1"><path fill="#fff" fill-opacity="0.12" d="M0 0q100-16 200 0t200 0t200 0t200 0t200 0t200 0t200 0t200 0t200 0t200 0t200 0t200 0t200 0v80H0z"/></g></g><g transform="translate(0 650)"><g class="w2"><path fill="#fff" fill-opacity="0.18" d="M0 0q100-16 200 0t200 0t200 0t200 0t200 0t200 0t200 0t200 0t200 0t200 0t200 0t200 0t200 0v80H0z"/></g></g><g transform="translate(0 715)"><g class="w1"><path fill="#fff" fill-opacity="0.35" d="M0 0q100-16 200 0t200 0t200 0t200 0t200 0t200 0t200 0t200 0t200 0t200 0t200 0t200 0t200 0v80H0z"/></g></g>
+<path d="M0 790Q300 730 700 760T1300 745T1600 770V900H0Z" fill="url(#snd)"/><path d="M0 788Q300 728 700 758T1300 743T1600 768" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="5"/>
+<g data-p=".12"><path d="M1235 630l10 160" stroke="#5a3a1c" stroke-width="6"/><path d="M1160 650Q1235 570 1310 650Z" fill="#f2477a"/><path d="M1205 628Q1235 590 1265 628L1235 650Z" fill="#fff"/><path d="M1170 810h120l-18 28h-120z" fill="#ff9a3c"/>
+<path d="M1040 790C1046 700 1062 640 1090 590L1100 594C1082 650 1068 710 1068 790Z" fill="#3a2414"/><g transform="translate(1095 592) scale(.55)"><g fill="#0f6a35"><use href="#fr" transform="rotate(-200) scale(1.1)"/><use href="#fr" transform="rotate(-165) scale(1.25)"/><use href="#fr" transform="rotate(-130) scale(1.3)"/><use href="#fr" transform="rotate(-95) scale(1.2)"/><use href="#fr" transform="rotate(-60) scale(1.3)"/><use href="#fr" transform="rotate(-25) scale(1.25)"/><use href="#fr" transform="rotate(10) scale(1.2)"/><use href="#fr" transform="rotate(40) scale(1)"/></g></g>
+<path d="M1385 900C1395 700 1415 520 1440 360L1460 364C1450 530 1440 720 1450 900Z" fill="#3a2414"/><g transform="translate(1450 362)"><g fill="#0b5a2c"><use href="#fr" transform="rotate(-200) scale(1.1)"/><use href="#fr" transform="rotate(-165) scale(1.25)"/><use href="#fr" transform="rotate(-130) scale(1.3)"/><use href="#fr" transform="rotate(-95) scale(1.2)"/><use href="#fr" transform="rotate(-60) scale(1.3)"/><use href="#fr" transform="rotate(-25) scale(1.25)"/><use href="#fr" transform="rotate(10) scale(1.2)"/><use href="#fr" transform="rotate(40) scale(1)"/></g><g fill="#00481f"><use href="#fr" transform="rotate(-180) scale(0.8)"/><use href="#fr" transform="rotate(-110) scale(0.9)"/><use href="#fr" transform="rotate(-40) scale(0.9)"/><use href="#fr" transform="rotate(25) scale(0.8)"/></g><circle cx="-6" cy="12" r="9" fill="#5a3a1c"/><circle cx="10" cy="14" r="9" fill="#4a2e16"/></g></g></svg>
+<div class="wrap">
+<h1 class="in" style="animation-delay:.1s">El mundo está esperando. <em>¿A dónde vamos?</em></h1>
+<p class="in" style="animation-delay:.5s">Viajes armados por gente que viaja. Elegí un punto en el globo y empezamos.</p>
+<a class="btn in" style="animation-delay:.8s" href="#mundo">Explorar destinos</a>
+</div><div class="cue" aria-hidden="true"></div>
+</section>
+
+<section id="mundo"><div class="wrap">
+<h2>Girá el mundo. Elegí tu próximo viaje.</h2>
+<p class="lead">Cada punto luminoso es un destino con salidas. Tocalo para ver el detalle y consultar.</p>
+<div class="mgrid">
+<div><canvas id="globe" aria-label="Globo terráqueo interactivo con destinos" role="img"></canvas><p class="demo" style="color:#8fb8a0;margin-top:.4rem">Arrastrá el globo para girarlo.</p><div class="chips" id="chips"></div></div>
+<aside id="panel" aria-live="polite"><div class="empty">Tocá un punto del globo o un destino de la lista para ver paquetes, precios y fechas.<br><br><span class="demo" style="color:#8fb8a0">Datos de demostración: destinos, precios y fechas son ficticios.</span></div></aside>
+</div></div></section>
+
+<section id="viajes" class="pad"><div class="wrap">
+<h2 class="rv">Escapate de la rutina.</h2>
+<p class="demo rv">Viajes y precios de demostración. Fotos reemplazables.</p>
+<div class="vgrid" id="vgrid"></div>
+</div></section>
+
+<section id="experiencias" class="exp"><div class="wrap">
+<h2 class="rv">No vendemos solamente viajes. Creamos experiencias.</h2>
+<div class="erow rv"><div class="ph"><div data-p=".12" data-s="playa,#ffc15a,#f2477a,#3b2a7a"></div></div><div><h3>Llegar y no tener que pensar en nada</h3><p>Vuelos, traslados y alojamiento resueltos para que lo único que organices sea qué comer primero.</p></div></div>
+<div class="erow rv"><div class="ph"><div data-p="-.12" data-s="monte,#b8fff0,#6fa8c8,#1b2f6b"></div></div><div><h3>Lugares que no salen en la postal</h3><p>Salidas, playas y rincones elegidos con criterio, no copiados de una lista.</p></div></div>
+<div class="erow rv"><div class="ph"><div data-p=".12" data-s="ciudad,#ff9a3c,#a8407a,#2a1a5a"></div></div><div><h3>Alguien del otro lado, siempre</h3><p>Te acompañamos antes, durante y después del viaje, por el canal que prefieras.</p></div></div>
+</div></section>
+
+<section class="pad"><div class="wrap">
+<h2 class="rv">El mundo se ve mejor viajando.</h2>
+<div class="ig" id="ig"></div>
+<p style="margin-top:2.4rem"><a class="btn ghost" href="https://www.instagram.com/tudobemviajes/" target="_blank" rel="noopener">Ver @tudobemviajes en Instagram</a></p>
+<p class="demo" style="margin-top:.6rem">Mosaico de demostración. Las fotos reales se cargan desde el perfil de la agencia.</p>
+</div></section>
+
+<section id="contacto" class="pad"><div class="wrap cgrid">
+<div><h2>Contanos a dónde querés ir.</h2>
+<p style="margin:1rem 0 1.4rem;color:#a9cdb8">Consultando por: <span id="ctx">cualquier destino</span></p>
+<a class="btn wa" data-wa href="#">Escribir por WhatsApp</a>
+<div style="margin-top:2rem"><div class="dato">Teléfono: <em>a completar por la agencia</em></div><div class="dato">Dirección: <em>a completar por la agencia</em></div><div class="dato">Instagram: <a href="https://www.instagram.com/tudobemviajes/" target="_blank" rel="noopener">@tudobemviajes</a></div></div></div>
+<form id="f"><label>Nombre<input name="n" required autocomplete="name"></label>
+<label>Destino<select name="d" id="fd"></select></label>
+<label>Cuándo pensás viajar<input name="w" placeholder="Ej: febrero, 10 días"></label>
+<label>Mensaje<textarea name="m" rows="3"></textarea></label>
+<button class="btn wa" type="submit">Enviar consulta por WhatsApp</button></form>
+</div></section>
+<footer><div class="wrap">© Tudo Bem Viajes. Sitio de demostración: logotipo, textos, fotos y datos son provisorios.</div></footer>
+<a class="btn wa fwa" data-wa href="#" aria-label="Consultar por WhatsApp">WhatsApp</a>
+
+<script>
+// ===== CONFIG: completar con datos reales =====
+const WA_NUMBER=""; // formato internacional sin +, ej. 5493420000000. Vacío: WhatsApp pide elegir contacto.
+const wa=t=>"https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(t);
+// ===== DESTINOS (demo). Reemplazar por datos reales o un JSON =====
+const D=[
+{id:"rio",t:"playa",n:"Río de Janeiro",c:"Brasil",lat:-22.9,lon:-43.2,g:["#ffc15a","#f2477a","#3b2a7a"],d:"Playas, morros y samba en una sola semana.",i:"Mejor época: dic a mar. Moneda: real.",p:[{t:"Río clásico",dias:7,from:"USD 980",f:"12 ene"},{t:"Río + Búzios",dias:10,from:"USD 1.350",f:"2 feb"}]},
+{id:"cun",t:"playa",n:"Cancún",c:"México",lat:21.2,lon:-86.9,g:["#4fd18b","#0c8aa0","#00301a"],d:"Mar turquesa, cenotes y ruinas mayas.",i:"Mejor época: nov a abr. Moneda: peso mexicano.",p:[{t:"Todo incluido",dias:8,from:"USD 1.490",f:"20 ene"}]},
+{id:"pun",t:"playa",n:"Punta Cana",c:"República Dominicana",lat:18.5,lon:-68.4,g:["#a8f0d6","#4fd18b","#005629"],d:"Descanso total frente al Caribe.",i:"Mejor época: dic a abr.",p:[{t:"Caribe relax",dias:7,from:"USD 1.250",f:"8 feb"}]},
+{id:"rom",t:"ciudad",n:"Roma",c:"Italia",lat:41.9,lon:12.5,g:["#ff9a3c","#c2543a","#3a1d2a"],d:"Historia, pasta y atardeceres dorados.",i:"Mejor época: abr a jun y sep. Moneda: euro.",p:[{t:"Italia esencial",dias:12,from:"USD 2.400",f:"15 may"}]},
+{id:"egi",t:"desierto",n:"El Cairo y Nilo",c:"Egipto",lat:30,lon:31.2,g:["#ffd88a","#e08a3c","#5a2d1a"],d:"Pirámides y un crucero por el Nilo.",i:"Mejor época: oct a abr.",p:[{t:"Egipto faraónico",dias:10,from:"USD 2.100",f:"3 mar"}]},
+{id:"tai",t:"isla",n:"Bangkok y Phuket",c:"Tailandia",lat:13.7,lon:100.5,g:["#f2477a","#ff9a3c","#2a1a5a"],d:"Templos, mercados y islas de postal.",i:"Mejor época: nov a feb. Moneda: baht.",p:[{t:"Tailandia completa",dias:14,from:"USD 2.900",f:"10 abr"}]},
+{id:"mal",t:"isla",n:"Maldivas",c:"Maldivas",lat:3.2,lon:73.2,g:["#b8fff0","#4fd18b","#0a5a75"],d:"Bungalows sobre el agua más clara del planeta.",i:"Mejor época: dic a abr.",p:[{t:"Isla privada",dias:9,from:"USD 3.600",f:"22 mar"}]},
+{id:"bar",t:"monte",n:"Bariloche",c:"Argentina",lat:-41.1,lon:-71.3,g:["#e9f5ee","#6fa8c8","#1b2f6b"],d:"Lagos, montaña y chocolate, sin salir del país.",i:"Temporada de nieve: jun a sep.",p:[{t:"Bariloche invierno",dias:6,from:"ARS 780.000",f:"5 jul"}]}
+];
+const $=s=>document.querySelector(s),g3=c=>`linear-gradient(160deg,${c[0]},${c[1]} 55%,${c[2]})`;
+function scene(t,c,s){let a=s*9301+49297;const r=()=>(a=(a*9301+49297)%233280)/233280;
+let o=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs><rect width="400" height="300" fill="url(#a)"/><circle cx="${250+r()*80}" cy="${80+r()*30}" r="${32+r()*14}" fill="#fff6d6" opacity=".9"/>`;
+if(t=="playa"){o+=`<rect y="170" width="400" height="130" fill="${c[2]}"/><path d="M0 190q50-10 100 0t100 0 100 0 100 0M0 210q50-10 100 0t100 0 100 0 100 0" stroke="#fff" stroke-opacity=".3" fill="none"/><path d="M0 250q120-40 250-10t150 0v60H0z" fill="#f4dcae"/><path d="M80 270q6-60 20-110" stroke="#2a1a10" stroke-width="5" fill="none"/>`+[[-50,24],[-30,6],[0,-2],[30,6],[50,24]].map(([x,y])=>`<path d="M100 160q${x} -30 ${x*1.8} ${y}" stroke="#0a3d1c" stroke-width="6" fill="none" stroke-linecap="round"/>`).join("")}
+else if(t=="monte"){o+=`<path d="M0 220L90 90l50 70 60-100 90 120 50-50 60 80v90H0z" fill="${c[2]}" opacity=".85"/><path d="M70 118l20-28 20 28-10-8-10 8-10-8zM180 98l20-38 22 38-11-9-11 9-10-9z" fill="#fff"/><path d="M0 260q100-50 200-20t200-20v80H0z" fill="#00301a" opacity=".9"/><path d="M60 270l10-40 10 40zM90 272l8-30 8 30z" fill="#021208"/>`}
+else if(t=="ciudad"){o+=`<circle cx="200" cy="175" r="36" fill="${c[2]}"/>`;for(let i=0;i<14;i++){const h=50+r()*110;o+=`<rect x="${i*30-4}" y="${250-h}" width="${24+r()*8}" height="${h}" fill="${c[2]}" opacity="${.55+r()*.45}"/>`}o+=`<rect y="250" width="400" height="50" fill="#021208" opacity=".7"/>`}
+else if(t=="desierto"){o+=`<path d="M60 250L150 130l90 120zM230 250l70-90 70 90z" fill="${c[2]}"/><path d="M0 240q100-40 200 0t200-10v70H0z" fill="#e7b46a"/><path d="M0 275q150-30 400-5v30H0z" fill="#c98a4a"/>`}
+else{o+=`<rect y="190" width="400" height="110" fill="${c[2]}"/><path d="M30 200q10-100 40-100t30 100zM150 200q20-80 45-80t40 80z" fill="#0a3d1c"/><path d="M0 220q50-10 100 0t100 0 100 0 100 0" stroke="#fff" stroke-opacity=".3" fill="none"/><path d="M240 228h130" stroke="#6b4423" stroke-width="3"/><path d="M260 228v-20h40v20M320 228v-16h36v16" fill="#c98a4a"/>`}
+return `url('data:image/svg+xml,${encodeURIComponent(o+"</svg>").replace(/'/g,"%27")}')`}
+const bgs=(t,c,s)=>scene(t,c,s)+" center/cover",bgi=d=>(d.img?`url('${d.img}') center/cover`:bgs(d.t,d.g,d.n.length));
+let cur=null;
+function waText(d){return d?`Hola Tudo Bem! Estuve mirando ${d.n} (${d.c}) en la web y quiero consultar por paquetes y fechas.`:"Hola Tudo Bem! Quiero consultar por viajes."}
+function setWA(){document.querySelectorAll("[data-wa]").forEach(a=>{a.href=wa(waText(cur));a.target="_blank";a.rel="noopener"});$("#ctx").textContent=cur?cur.n+", "+cur.c:"cualquier destino"}
+// lista, tarjetas, selector, instagram
+$("#chips").innerHTML=D.map((d,i)=>`<button class="chip" data-i="${i}" aria-pressed="false">${d.n}</button>`).join("");
+$("#fd").innerHTML='<option value="">Todavía no sé</option>'+D.map((d,i)=>`<option value="${i}">${d.n}, ${d.c}</option>`).join("");
+$("#vgrid").innerHTML=[0,3,6,5,7].map((k,j)=>{const d=D[k],p=d.p[0];return `<article class="trip rv" style="transition-delay:${j*80}ms"><div class="bg" style="background:${bgi(d)}"></div><h3>${d.n}</h3><div class="meta">${d.c} · ${p.dias} días · salida ${p.f}</div><p>${d.d}</p><div class="row"><b>Desde ${p.from}</b><button class="btn" data-go="${k}">Consultar</button></div></article>`}).join("");
+const igc=[["#ffc15a","#f2477a"],["#4fd18b","#00301a"],["#ff9a3c","#a8407a"],["#b8fff0","#0a5a75"],["#f2477a","#2a1a5a"],["#e9f5ee","#6fa8c8"]];
+$("#ig").innerHTML=igc.map((c,i)=>`<a href="https://www.instagram.com/tudobemviajes/" target="_blank" rel="noopener" aria-label="Abrir Instagram" style="background:${bgs(['playa','monte','ciudad','isla','desierto','playa'][i],[c[0],c[1],c[1]],i+2)}"><span>demo</span></a>`).join("");
+document.addEventListener("click",e=>{const b=e.target.closest("[data-i],[data-go]");if(!b)return;if(b.dataset.go){select(+b.dataset.go);$("#mundo").scrollIntoView()}else select(+b.dataset.i)});
+$("#fd").addEventListener("change",e=>{if(e.target.value!=="")select(+e.target.value,true)});
+$("#f").addEventListener("submit",e=>{e.preventDefault();const f=new FormData(e.target),d=D[f.get("d")];
+const t=`Hola Tudo Bem! Soy ${f.get("n")}. Quiero consultar por ${d?d.n+" ("+d.c+")":"un viaje"}${f.get("w")?", para viajar "+f.get("w"):""}. ${f.get("m")||""}`;
+window.open(wa(t),"_blank","noopener")});
+function select(i,quiet){cur=D[i];tgt={l:cur.lon,p:Math.max(-40,Math.min(55,cur.lat*.8))};zt=1.22;
+document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.i==i));setWA();
+$("#panel").innerHTML=`<div class="art" style="background:${bgi(cur)}"><b>${cur.n}</b><small>imagen demo</small></div><div class="body"><div>${cur.c}</div><p class="info">${cur.d} ${cur.i}</p><ul>${cur.p.map(p=>`<li><span>${p.t}<br><small class="info">${p.dias} días · salida ${p.f}</small></span><span><small class="info">desde</small><br><b>${p.from}</b></span></li>`).join("")}</ul><a class="btn wa" data-wa href="#">Consultar ${cur.n} por WhatsApp</a></div>`;setWA();
+if(!quiet)$("#fd").value=i}
+// ===== GLOBO (canvas propio, sin dependencias). Continentes: puntos sobre polígonos estilizados =====
+const cv=$("#globe"),x=cv.getContext("2d"),RAD=Math.PI/180;
+const LAND=[[[-168,66],[-140,70],[-95,72],[-60,60],[-55,48],[-70,42],[-80,25],[-97,18],[-88,15],[-78,8],[-105,22],[-118,32],[-125,48],[-165,58]],
+[[-78,8],[-60,10],[-50,0],[-35,-6],[-40,-22],[-58,-38],[-66,-55],[-74,-50],[-72,-20],[-81,-5]],
+[[-10,36],[-9,43],[0,50],[10,58],[30,70],[45,68],[40,45],[36,36],[34,30],[43,12],[51,11],[40,-12],[35,-25],[20,-35],[12,-17],[9,4],[-8,4],[-17,14],[-17,21],[-6,35]],
+[[45,68],[100,77],[140,72],[180,66],[160,52],[140,40],[122,30],[110,18],[104,2],[98,10],[80,8],[72,20],[58,24],[50,30],[36,36],[40,45]],
+[[114,-22],[130,-12],[142,-11],[153,-27],[146,-39],[130,-32],[115,-34]]];
+const inPoly=(px,py,P)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const[a,b]=P[i],[m,n]=P[j];if((b>py)!=(n>py)&&px<(m-a)*(py-b)/(n-b)+a)c=!c}return c};
+const dots=[];for(let la=-60;la<=76;la+=3){const st=3/Math.max(.25,Math.cos(la*RAD));for(let lo=-180;lo<180;lo+=st)if(LAND.some(P=>inPoly(lo,la,P)))dots.push([lo,la])}
+let vel=0,W,H,R,rot={l:-55,p:12},tgt=null,zt=1,zoom=1,drag=null,moved=0,t0=0;
+function size(){const d=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);R=Math.min(W,H)*.42}
+addEventListener("resize",size);size();
+function pr(lo,la){const l=(lo-rot.l)*RAD,f=la*RAD,p=rot.p*RAD,cf=Math.cos(f);return[W/2+cf*Math.sin(l)*R*zoom,H/2-(Math.cos(p)*Math.sin(f)-Math.sin(p)*cf*Math.cos(l))*R*zoom,Math.sin(p)*Math.sin(f)+Math.cos(p)*cf*Math.cos(l)]}
+cv.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY};moved=0;vel=0;tgt=null;cv.setPointerCapture(e.pointerId)});
+cv.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag={x:e.clientX,y:e.clientY};moved+=Math.abs(dx)+Math.abs(dy);vel=dx;rot.l-=dx*.3/zoom;if(e.pointerType!=="touch")rot.p=Math.max(-60,Math.min(60,rot.p+dy*.3))});
+cv.addEventListener("pointerup",e=>{drag=null;if(moved>6)return;const r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;let b=-1,bd=24;D.forEach((d,i)=>{const q=pr(d.lon,d.lat);if(q[2]>0){const h=Math.hypot(q[0]-mx,q[1]-my);if(h<bd){bd=h;b=i}}});if(b>=0)select(b)});
+const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function frame(t){requestAnimationFrame(frame);const dt=Math.min(50,t-t0);t0=t;
+if(tgt){let dl=((tgt.l-rot.l+540)%360)-180;rot.l+=dl*.07;rot.p+=(tgt.p-rot.p)*.07}else if(!drag){if(Math.abs(vel)>.05){rot.l-=vel*.3/zoom;vel*=.94}else if(!cur&&!still)rot.l+=dt*.008}
+zoom+=(zt-zoom)*.06;
+x.clearRect(0,0,W,H);const cx=W/2,cy=H/2,r=R*zoom;
+let gl=x.createRadialGradient(cx,cy,r*.9,cx,cy,r*1.35);gl.addColorStop(0,"#4fd18b55");gl.addColorStop(1,"#4fd18b00");x.fillStyle=gl;x.beginPath();x.arc(cx,cy,r*1.35,0,7);x.fill();
+let sp=x.createRadialGradient(cx-r*.35,cy-r*.4,r*.1,cx,cy,r);sp.addColorStop(0,"#0f7a45");sp.addColorStop(1,"#01150b");x.fillStyle=sp;x.beginPath();x.arc(cx,cy,r,0,7);x.fill();x.strokeStyle="#ffffff40";x.lineWidth=1.5;x.stroke();
+x.strokeStyle="#ffffff14";x.lineWidth=1;
+for(let lo=-180;lo<180;lo+=30){x.beginPath();let on=false;for(let la=-85;la<=85;la+=5){const q=pr(lo,la);if(q[2]>0){on?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]);on=true}else on=false}x.stroke()}
+for(let la=-60;la<=60;la+=30){x.beginPath();let on=false;for(let lo=-180;lo<=180;lo+=5){const q=pr(lo,la);if(q[2]>0){on?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]);on=true}else on=false}x.stroke()}
+x.fillStyle="#bfe9df";for(const[lo,la]of dots){const q=pr(lo,la);if(q[2]>0){x.globalAlpha=.25+q[2]*.6;x.fillRect(q[0]-.9,q[1]-.9,1.8,1.8)}}x.globalAlpha=1;
+D.forEach(d=>{const q=pr(d.lon,d.lat);if(q[2]<=0)return;const on=cur===d,ph=((t/900+d.lon/360)%1+1)%1;
+x.strokeStyle=`rgba(255,154,60,${1-ph})`;x.lineWidth=1.5;x.beginPath();x.arc(q[0],q[1],5+ph*16,0,7);x.stroke();
+x.fillStyle=on?"#fff":"#ff9a3c";x.shadowColor="#ff9a3c";x.shadowBlur=14;x.beginPath();x.arc(q[0],q[1],on?6:4.2,0,7);x.fill();x.shadowBlur=0;
+if(on||q[2]>.6&&W>520){x.fillStyle="#e9f5ee";x.font="600 12px Bricolage Grotesque,sans-serif";x.fillText(d.n,q[0]+10,q[1]+4)}});
+}
+requestAnimationFrame(frame);
+// ===== scroll: nav, parallax, reveal =====
+const hd=$("header"),pe=[...document.querySelectorAll("[data-p]")];
+function sc(){hd.classList.toggle("s",scrollY>40);if(still)return;pe.forEach(e=>{const r=e.parentElement.getBoundingClientRect();e.style.transform=`translateY(${(r.top+r.height/2-innerHeight/2)*e.dataset.p}px)`})}
+addEventListener("scroll",()=>requestAnimationFrame(sc),{passive:true});sc();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll(".rv").forEach(e=>io.observe(e));
+setWA();
+document.querySelectorAll("[data-s]").forEach(e=>{const[t,a,b,c]=e.dataset.s.split(",");e.style.background=bgs(t,[a,b,c],3)});
+</script>
+</body>
+</html>
